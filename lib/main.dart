@@ -10,9 +10,10 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:path_provider/path_provider.dart';
-import 'config/app_version.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'config/app_version.dart';
 
 import 'services/notification_service.dart';
 import 'ui/widgets/in_app_banner_overlay.dart';
