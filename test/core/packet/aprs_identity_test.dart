@@ -1,15 +1,30 @@
 import 'package:flutter_test/flutter_test.dart';
-
-import '../../../lib/config/app_version.dart';
-import '../../../lib/core/packet/aprs_identity.dart';
+import 'package:meridian_aprs/config/app_version.dart';
+import 'package:meridian_aprs/core/packet/aprs_identity.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 void main() {
-  group('AprsIdentity.tocall', () {
-    test('derives the tocall suffix from the packaged app major version', () {
-      final originalVersion = kAppVersion;
-      addTearDown(() => kAppVersion = originalVersion);
+  group('application version', () {
+    final originalVersion = kAppVersion;
+    final originalBuildNumber = kAppBuildNumber;
 
-      kAppVersion = '3.2.1';
+    tearDown(() {
+      kAppVersion = originalVersion;
+      kAppBuildNumber = originalBuildNumber;
+    });
+
+    test('loads version and build number from package metadata', () async {
+      PackageInfo.setMockInitialValues(
+        appName: 'Meridian APRS',
+        packageName: 'com.meridianaprs.meridian_aprs',
+        version: '3.2.1',
+        buildNumber: '42',
+      );
+
+      await initializeAppVersion();
+
+      expect(kAppVersion, '3.2.1');
+      expect(kAppBuildNumber, '42');
       expect(AprsIdentity.tocall, 'APMDN3');
     });
   });
